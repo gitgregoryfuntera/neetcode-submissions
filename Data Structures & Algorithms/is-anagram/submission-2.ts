@@ -6,34 +6,25 @@ class Solution {
      */
     isAnagram(s: string, t: string): boolean {
         if (s.length !== t.length) {
-            return false;
+            return false
         }
-
-        let tempMapS = {}
-        for(let c of s) {
-            if (tempMapS[c]) {
-                tempMapS[c] += 1
+        const mapper = new Map()
+        for(const item of s) {
+            if (mapper[item]) {
+                mapper[item] = mapper[item] + 1
             } else {
-                tempMapS[c] = 1
+                mapper[item] = 1
             }
         }
 
-        let tempMapT = {}
-        for(let c of t) {
-            if (tempMapT[c]) {
-                tempMapT[c] += 1
+        for(const item of t) {
+            if (mapper[item]) {
+                mapper[item] = mapper[item] - 1
             } else {
-                tempMapT[c] = 1
-            }
-        }
-        
-        for(let obj in tempMapS) {
-            if (tempMapS[obj] !== tempMapT[obj]) {
                 return false
             }
         }
 
-        return true;
-        
+        return true
     }
 }
